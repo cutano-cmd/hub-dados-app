@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub de Dados</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c2433">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hub de Dados">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script>
+  // Aberto pelo ícone: vai direto para o Hub. Aberto no navegador: mostra como instalar.
+  var HUB = 'https://script.google.com/macros/s/AKfycbzh0_CsQv66NrNO-SnnZklEycOPSmLEOuqzM5p4HbRBOTI3q2Waz1L2TH8hbR70yrEJ/exec';
+  var raiz = document.documentElement;
+  var instalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (instalado) {
+    raiz.className = 'instalado';
+    window.location.replace(HUB);
+  } else if (/android/i.test(navigator.userAgent)) {
+    raiz.className = 'android';
+  } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    raiz.className = 'iphone';
+  }
+</script>
+<style>
+  * { box-sizing: border-box; }
+  ::selection { background: #00a597; color: #1c2433; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    display: grid; align-content: center; justify-items: center;
+    padding: max(32px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+    background: #1c2433; color: #eeeff0;
+    font: 400 17px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  main { width: 100%; max-width: 380px; }
+  img { display: block; width: 112px; height: 112px; margin: 0 0 20px -16px; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; }
+  p { margin: 8px 0 0; color: #c3ccda; }
+  h2 { margin: 32px 0 8px; font-size: 18px; line-height: 1.3; }
+  ol { margin: 0; padding-left: 22px; }
+  li { padding-left: 4px; margin-top: 6px; }
+  li::marker { color: #c3ccda; font-variant-numeric: tabular-nums; }
+  a {
+    display: block; margin-top: 32px; padding: 14px 20px; border-radius: 10px;
+    background: #eeeff0; color: #1c2433; font-weight: 600; text-align: center; text-decoration: none;
+  }
+  a:hover { background: #fff; }
+  a:active { background: #c9d3e5; }
+  a:focus-visible { outline: 3px solid #ffc400; outline-offset: 3px; }
+  .abrindo, .instalado .guia { display: none; }
+  .instalado .abrindo { display: block; }
+  .android .so-iphone, .iphone .so-android { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="" width="112" height="112">
+  <h1>Hub de Dados</h1>
+  <p class="abrindo">Abrindo. Se não abrir sozinho, toque no botão.</p>
+  <div class="guia">
+    <p>Instale na tela inicial para abrir como aplicativo. A entrada é com a sua conta Google liberada.</p>
+    <section class="so-android">
+      <h2>No Android, pelo Chrome</h2>
+      <ol>
+        <li>Toque no menu de três pontos.</li>
+        <li>Toque em “Adicionar à tela inicial” ou “Instalar app”.</li>
+        <li>Confirme em “Instalar”.</li>
+      </ol>
+    </section>
+    <section class="so-iphone">
+      <h2>No iPhone, pelo Safari</h2>
+      <ol>
+        <li>Toque em Compartilhar, o quadrado com a seta para cima.</li>
+        <li>Toque em “Adicionar à Tela de Início”.</li>
+        <li>Confirme em “Adicionar”.</li>
+      </ol>
+    </section>
+  </div>
+  <a id="abrir" href="#">Abrir o Hub de Dados</a>
+</main>
+<script>document.getElementById('abrir').href = HUB;</script>
+</body>
+</html>
